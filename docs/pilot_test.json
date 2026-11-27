@@ -1,0 +1,374 @@
+{
+  "excluded_unaligned_rows": 2,
+  "groups": {
+    "all": {
+      "B0": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 110,
+            "f1": 0.6646525679758308,
+            "gold": 221,
+            "precision": 1.0,
+            "predicted": 110,
+            "recall": 0.497737556561086
+          },
+          "PERSON": {
+            "exact": 0,
+            "f1": 0.0,
+            "gold": 691,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "PHONE": {
+            "exact": 89,
+            "f1": 0.6819923371647509,
+            "gold": 171,
+            "precision": 0.9888888888888889,
+            "predicted": 90,
+            "recall": 0.52046783625731
+          }
+        },
+        "rows": {
+          "outside_any_pii": 1,
+          "uncovered_person": 499,
+          "uncovered_target": 563
+        }
+      },
+      "model": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 110,
+            "f1": 0.6646525679758308,
+            "gold": 221,
+            "precision": 1.0,
+            "predicted": 110,
+            "recall": 0.497737556561086
+          },
+          "PERSON": {
+            "exact": 318,
+            "f1": 0.43472317156527684,
+            "gold": 691,
+            "precision": 0.4119170984455959,
+            "predicted": 772,
+            "recall": 0.4602026049204052
+          },
+          "PHONE": {
+            "exact": 89,
+            "f1": 0.6819923371647509,
+            "gold": 171,
+            "precision": 0.9888888888888889,
+            "predicted": 90,
+            "recall": 0.52046783625731
+          }
+        },
+        "rows": {
+          "outside_any_pii": 84,
+          "uncovered_person": 253,
+          "uncovered_target": 327
+        }
+      },
+      "rows": 2839
+    },
+    "long": {
+      "B0": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 1,
+            "f1": 0.020618556701030927,
+            "gold": 96,
+            "precision": 1.0,
+            "predicted": 1,
+            "recall": 0.010416666666666666
+          },
+          "PERSON": {
+            "exact": 0,
+            "f1": 0.0,
+            "gold": 206,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "PHONE": {
+            "exact": 3,
+            "f1": 0.23076923076923078,
+            "gold": 23,
+            "precision": 1.0,
+            "predicted": 3,
+            "recall": 0.13043478260869565
+          }
+        },
+        "rows": {
+          "outside_any_pii": 0,
+          "uncovered_person": 65,
+          "uncovered_target": 71
+        }
+      },
+      "model": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 1,
+            "f1": 0.020618556701030927,
+            "gold": 96,
+            "precision": 1.0,
+            "predicted": 1,
+            "recall": 0.010416666666666666
+          },
+          "PERSON": {
+            "exact": 61,
+            "f1": 0.25957446808510637,
+            "gold": 206,
+            "precision": 0.23106060606060605,
+            "predicted": 264,
+            "recall": 0.2961165048543689
+          },
+          "PHONE": {
+            "exact": 3,
+            "f1": 0.23076923076923078,
+            "gold": 23,
+            "precision": 1.0,
+            "predicted": 3,
+            "recall": 0.13043478260869565
+          }
+        },
+        "rows": {
+          "outside_any_pii": 62,
+          "uncovered_person": 48,
+          "uncovered_target": 58
+        }
+      },
+      "rows": 301
+    },
+    "new_template": {
+      "B0": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 55,
+            "f1": 0.514018691588785,
+            "gold": 159,
+            "precision": 1.0,
+            "predicted": 55,
+            "recall": 0.34591194968553457
+          },
+          "PERSON": {
+            "exact": 0,
+            "f1": 0.0,
+            "gold": 571,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "PHONE": {
+            "exact": 79,
+            "f1": 0.6666666666666666,
+            "gold": 157,
+            "precision": 0.9875,
+            "predicted": 80,
+            "recall": 0.5031847133757962
+          }
+        },
+        "rows": {
+          "outside_any_pii": 1,
+          "uncovered_person": 392,
+          "uncovered_target": 447
+        }
+      },
+      "model": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 55,
+            "f1": 0.514018691588785,
+            "gold": 159,
+            "precision": 1.0,
+            "predicted": 55,
+            "recall": 0.34591194968553457
+          },
+          "PERSON": {
+            "exact": 249,
+            "f1": 0.4102141680395387,
+            "gold": 571,
+            "precision": 0.38724727838258166,
+            "predicted": 643,
+            "recall": 0.436077057793345
+          },
+          "PHONE": {
+            "exact": 79,
+            "f1": 0.6666666666666666,
+            "gold": 157,
+            "precision": 0.9875,
+            "predicted": 80,
+            "recall": 0.5031847133757962
+          }
+        },
+        "rows": {
+          "outside_any_pii": 84,
+          "uncovered_person": 206,
+          "uncovered_target": 271
+        }
+      },
+      "rows": 2479
+    },
+    "seen_template": {
+      "B0": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 55,
+            "f1": 0.9401709401709402,
+            "gold": 62,
+            "precision": 1.0,
+            "predicted": 55,
+            "recall": 0.8870967741935484
+          },
+          "PERSON": {
+            "exact": 0,
+            "f1": 0.0,
+            "gold": 120,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "PHONE": {
+            "exact": 10,
+            "f1": 0.8333333333333334,
+            "gold": 14,
+            "precision": 1.0,
+            "predicted": 10,
+            "recall": 0.7142857142857143
+          }
+        },
+        "rows": {
+          "outside_any_pii": 0,
+          "uncovered_person": 107,
+          "uncovered_target": 116
+        }
+      },
+      "model": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 55,
+            "f1": 0.9401709401709402,
+            "gold": 62,
+            "precision": 1.0,
+            "predicted": 55,
+            "recall": 0.8870967741935484
+          },
+          "PERSON": {
+            "exact": 69,
+            "f1": 0.5542168674698795,
+            "gold": 120,
+            "precision": 0.5348837209302325,
+            "predicted": 129,
+            "recall": 0.575
+          },
+          "PHONE": {
+            "exact": 10,
+            "f1": 0.8333333333333334,
+            "gold": 14,
+            "precision": 1.0,
+            "predicted": 10,
+            "recall": 0.7142857142857143
+          }
+        },
+        "rows": {
+          "outside_any_pii": 0,
+          "uncovered_person": 47,
+          "uncovered_target": 56
+        }
+      },
+      "rows": 360
+    },
+    "short": {
+      "B0": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 109,
+            "f1": 0.9316239316239316,
+            "gold": 125,
+            "precision": 1.0,
+            "predicted": 109,
+            "recall": 0.872
+          },
+          "PERSON": {
+            "exact": 0,
+            "f1": 0.0,
+            "gold": 485,
+            "precision": null,
+            "predicted": 0,
+            "recall": 0.0
+          },
+          "PHONE": {
+            "exact": 86,
+            "f1": 0.7319148936170212,
+            "gold": 148,
+            "precision": 0.9885057471264368,
+            "predicted": 87,
+            "recall": 0.581081081081081
+          }
+        },
+        "rows": {
+          "outside_any_pii": 1,
+          "uncovered_person": 434,
+          "uncovered_target": 492
+        }
+      },
+      "model": {
+        "by_type": {
+          "EMAIL": {
+            "exact": 109,
+            "f1": 0.9316239316239316,
+            "gold": 125,
+            "precision": 1.0,
+            "predicted": 109,
+            "recall": 0.872
+          },
+          "PERSON": {
+            "exact": 257,
+            "f1": 0.5176233635448136,
+            "gold": 485,
+            "precision": 0.5059055118110236,
+            "predicted": 508,
+            "recall": 0.5298969072164949
+          },
+          "PHONE": {
+            "exact": 86,
+            "f1": 0.7319148936170212,
+            "gold": 148,
+            "precision": 0.9885057471264368,
+            "predicted": 87,
+            "recall": 0.581081081081081
+          }
+        },
+        "rows": {
+          "outside_any_pii": 22,
+          "uncovered_person": 205,
+          "uncovered_target": 269
+        }
+      },
+      "rows": 2538
+    }
+  },
+  "model_sha256": "c9f6073b505e312145c4b54abca565973a01587b17a2f2fe8611e095b2923123",
+  "normalized_test_texts_matching_fit": 0,
+  "test_sha256": "6bf544a380a3ee5bec94b946124bea3afaecce49e734679ad0f0c0e7c12977bb",
+  "threshold": 0.3,
+  "timing": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "host_ram_kib": 32120568,
+    "joblib_load_ms_after_imports": 127.976,
+    "mask_ms": {
+      "long": {
+        "median": 1.5259,
+        "n": 301,
+        "p95": 3.5534
+      },
+      "short": {
+        "median": 0.6978,
+        "n": 2538,
+        "p95": 0.8527
+      }
+    },
+    "native_threads": 1,
+    "python": "3.12.15"
+  },
+  "train_sha256": "612586403223c0a1d8f23281b8f299e20c53287ceafeca4cb33e15937853f6c6"
+}

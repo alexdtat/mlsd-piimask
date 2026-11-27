@@ -15,7 +15,11 @@ PHONE = re.compile(
 
 
 def detect(text: str) -> list[Span]:
-    emails = [(m.start(), m.end(), "EMAIL") for m in EMAIL.finditer(text)]
+    return contact_spans(text, EMAIL)
+
+
+def contact_spans(text: str, email_pattern: re.Pattern) -> list[Span]:
+    emails = [(m.start(), m.end(), "EMAIL") for m in email_pattern.finditer(text)]
     phones = [
         (match.start(), match.end(), "PHONE")
         for match in PHONE.finditer(text)
@@ -25,7 +29,10 @@ def detect(text: str) -> list[Span]:
 
 
 def mask(text: str) -> tuple[str, list[Span]]:
-    spans = detect(text)
+    return apply_masks(text, detect(text))
+
+
+def apply_masks(text: str, spans: list[Span]) -> tuple[str, list[Span]]:
     parts = []
     cursor = 0
     for start, end, label in spans:

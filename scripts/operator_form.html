@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIIMask · Проверка обращения</title>
+<style>
+:root { font-family: "Source Sans 3", system-ui, sans-serif; color: #192822; background: #f6f8f6; }
+main { max-width: 48rem; margin: 3rem auto; padding: 0 1.2rem; }
+h1 { font-size: 1.6rem; } h2 { font-size: 1.1rem; margin-bottom: .4rem; }
+p, label { line-height: 1.55; }
+textarea, output { display: block; width: 100%; box-sizing: border-box; padding: .8rem; font: inherit; line-height: 1.5; background: white; border: 1px solid #829489; border-radius: .35rem; }
+output { white-space: pre-wrap; overflow-wrap: anywhere; }
+button { font: inherit; border: 1px solid #65766b; border-radius: .35rem; padding: .55rem .85rem; margin: .25rem .25rem .25rem 0; cursor: pointer; background: white; }
+.primary { background: #18533c; color: white; } [hidden] { display: none !important; } #notice {color:#7e301d;}
+</style>
+<main>
+<h1 id="title"></h1>
+<p>Скройте имена людей, телефоны и email. В имени «Анна Иванова» выделяйте имя и фамилию вместе. В записи «user @ example . org» скройте адрес целиком. Номер заказа и описание проблемы сохраняйте.</p>
+<p id="status"></p>
+<button class="primary" id="start">Открыть обращение</button>
+<section id="editor" hidden>
+<h2 id="mode"></h2>
+<label for="source">Выделите фрагмент исходного текста и нажмите нужный тип. Чтобы исправить маску, удалите её в списке ниже.</label>
+<textarea readonly rows="8" id="source" spellcheck="false"></textarea>
+<div id="types"></div><div id="remove"></div>
+<h2>Текст после маскирования</h2><output id="preview"></output>
+<p id="notice" role="status"></p>
+<button class="primary" id="confirm">Подтвердить результат</button>
+</section>
+<button id="save" hidden>Скачать ответы JSON</button>
+</main>
+<script>
+"use strict";
+const session = /*PILOT_DATA*/;
+const el = id => document.getElementById(id);
+const storageKey = "piimask-" + session.study + "-" + session.role;
+let state = JSON.parse(localStorage.getItem(storageKey) || '{"answers":[],"opened":false}');
+let task, spans, chars, startedAt, interrupted;
+const remember = () => localStorage.setItem(storageKey, JSON.stringify(state));
+
+function next() {
+  const n = state.answers.length;
+  const done = n === session.items.length;
+  el("status").textContent = done ? "Сессия завершена. Скачайте файл ответов." :
+    "Обращение " + (n + 1) + " из " + session.items.length + ". Таймер начнётся при открытии текста.";
+  el("editor").hidden = true;
+  el("start").hidden = done;
+  el("save").hidden = !done;
+}
+function render() {
+  let cursor = 0, text = "";
+  el("remove").replaceChildren();
+  for (const [i, [a,b,label]] of spans.entries()) {
+    text += chars.slice(cursor,a).join("") + "[" + label + "]";
+    cursor = b;
+    const btn = document.createElement("button");
+    btn.textContent = "Убрать " + label + " «" + chars.slice(a,b).join("") + "»";
+    btn.onclick = () => { spans.splice(i,1); render(); };
+    el("remove").append(btn);
+  }
+  el("preview").textContent = text + chars.slice(cursor).join("");
+  el("notice").textContent = "";
+}
+function add(label) {
+  const source = el("source");
+  const a = Array.from(source.value.slice(0, source.selectionStart)).length;
+  const b = Array.from(source.value.slice(0, source.selectionEnd)).length;
+  if (a === b || spans.some(([left,right]) => a < right && left < b)) {
+    el("notice").textContent = "Выделите непустой фрагмент без пересечения с другими масками.";
+    return;
+  }
+  spans.push([a,b,label]);
+  spans.sort((x,y) => x[0]-y[0]);
+  render();
+}
+for (const label of ["PERSON","PHONE","EMAIL"]) {
+  const btn = document.createElement("button");
+  btn.textContent = label;
+  btn.onclick = () => add(label);
+  el("types").append(btn);
+}
+el("title").textContent = "Пробная сессия · Участник " + session.role;
+el("start").onclick = () => {
+  task = session.items[state.answers.length];
+  interrupted = state.opened;
+  state.opened = true;
+  remember();
+  spans = task.spans.map(span => [...span]);
+  chars = Array.from(task.text);
+  el("source").value = task.text;
+  el("mode").textContent = task.mode === "manual" ? "Расставьте маски вручную" : "Проверьте подсказки модели";
+  el("start").hidden = true;
+  el("editor").hidden = false;
+  render();
+  startedAt = performance.now();
+};
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && !el("editor").hidden) interrupted = true;
+});
+el("confirm").onclick = () => {
+  const seconds = (performance.now() - startedAt) / 1000;
+  state.answers.push({id: task.id, mode: task.mode, spans, seconds, interrupted});
+  state.opened = false;
+  remember();
+  next();
+};
+el("save").onclick = () => {
+  const result = {study: session.study, role: session.role, answers: state.answers};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(result)], {type:"application/json"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "piimask-" + session.role + ".json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+next();
+</script>
+</html>

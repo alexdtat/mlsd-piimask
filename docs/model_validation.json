@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "by_type": {
+      "EMAIL": {
+        "exact": 0,
+        "f1": 0.0,
+        "gold": 329,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0
+      },
+      "PERSON": {
+        "exact": 0,
+        "f1": 0.0,
+        "gold": 773,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0
+      },
+      "PHONE": {
+        "exact": 263,
+        "f1": 0.7079407806191117,
+        "gold": 473,
+        "precision": 0.9740740740740741,
+        "predicted": 270,
+        "recall": 0.5560253699788583
+      }
+    },
+    "rows": {
+      "outside_any_pii": 3,
+      "uncovered_person": 594,
+      "uncovered_target": 930
+    }
+  },
+  "baseline_plus_person": {
+    "0.3": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 0,
+          "f1": 0.0,
+          "gold": 329,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "exact": 584,
+          "f1": 0.7236679058240396,
+          "gold": 773,
+          "precision": 0.6944114149821641,
+          "predicted": 841,
+          "recall": 0.7554980595084088
+        },
+        "PHONE": {
+          "exact": 263,
+          "f1": 0.7079407806191117,
+          "gold": 473,
+          "precision": 0.9740740740740741,
+          "predicted": 270,
+          "recall": 0.5560253699788583
+        }
+      },
+      "rows": {
+        "outside_any_pii": 48,
+        "uncovered_person": 151,
+        "uncovered_target": 588
+      }
+    },
+    "0.5": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 0,
+          "f1": 0.0,
+          "gold": 329,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "exact": 532,
+          "f1": 0.6977049180327869,
+          "gold": 773,
+          "precision": 0.7074468085106383,
+          "predicted": 752,
+          "recall": 0.6882276843467011
+        },
+        "PHONE": {
+          "exact": 263,
+          "f1": 0.7079407806191117,
+          "gold": 473,
+          "precision": 0.9740740740740741,
+          "predicted": 270,
+          "recall": 0.5560253699788583
+        }
+      },
+      "rows": {
+        "outside_any_pii": 26,
+        "uncovered_person": 192,
+        "uncovered_target": 624
+      }
+    },
+    "0.7": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 0,
+          "f1": 0.0,
+          "gold": 329,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "exact": 466,
+          "f1": 0.6340136054421769,
+          "gold": 773,
+          "precision": 0.6685796269727403,
+          "predicted": 697,
+          "recall": 0.6028460543337646
+        },
+        "PHONE": {
+          "exact": 263,
+          "f1": 0.7079407806191117,
+          "gold": 473,
+          "precision": 0.9740740740740741,
+          "predicted": 270,
+          "recall": 0.5560253699788583
+        }
+      },
+      "rows": {
+        "outside_any_pii": 13,
+        "uncovered_person": 246,
+        "uncovered_target": 671
+      }
+    }
+  },
+  "fit_rows": 12482,
+  "optimizer_iterations": 89,
+  "selected_threshold": 0.3,
+  "spaced_email_only": {
+    "by_type": {
+      "EMAIL": {
+        "exact": 217,
+        "f1": 0.6605783866057838,
+        "gold": 329,
+        "precision": 0.6615853658536586,
+        "predicted": 328,
+        "recall": 0.6595744680851063
+      },
+      "PERSON": {
+        "exact": 0,
+        "f1": 0.0,
+        "gold": 773,
+        "precision": null,
+        "predicted": 0,
+        "recall": 0.0
+      },
+      "PHONE": {
+        "exact": 263,
+        "f1": 0.7079407806191117,
+        "gold": 473,
+        "precision": 0.9740740740740741,
+        "predicted": 270,
+        "recall": 0.5560253699788583
+      }
+    },
+    "rows": {
+      "outside_any_pii": 4,
+      "uncovered_person": 594,
+      "uncovered_target": 795
+    }
+  },
+  "split_version": "piimask-v1",
+  "train_sha256": "612586403223c0a1d8f23281b8f299e20c53287ceafeca4cb33e15937853f6c6",
+  "training_tokens": {
+    "B": 2970,
+    "I": 2705,
+    "O": 294819
+  },
+  "validation_groups": 2216,
+  "validation_row_ids_sha256": "b73d87556b4aca7ce2811e95b08c55d49aab5bb132785de6bb87d5653b47f520",
+  "validation_rows": 3226
+}
