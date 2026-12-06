@@ -12,6 +12,7 @@ authors = [{ name = "Татьяненко Алексей Дмитриевич" }
 dependencies = []
 
 [project.optional-dependencies]
+model = ["scikit-learn==1.7.2", "joblib==1.5.2"]
 dev = [
     "ruff==0.17.3",
     "pre-commit==4.7.0",

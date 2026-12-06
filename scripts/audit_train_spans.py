@@ -11,21 +11,25 @@ from pathlib import Path
 TARGET_TYPES = {"FIRST_NAME", "LAST_NAME", "MIDDLE_NAME", "PHONE", "EMAIL"}
 
 
-def target_spans(tokens, tags):
-    """Yield target spans in the concatenated, whitespace-free token string."""
+def bio_spans(tokens, tags):
+    """Yield annotated spans in the concatenated, whitespace-free token string."""
     position = 0
     start = 0
     active_type = ""
     for token, tag in zip(tokens, tags, strict=True):
         prefix, _, entity_type = tag.partition("-")
         if prefix != "I":
-            if active_type in TARGET_TYPES:
+            if active_type:
                 yield start, position, active_type
             start = position
             active_type = entity_type
         position += len(token)
-    if active_type in TARGET_TYPES:
+    if active_type:
         yield start, position, active_type
+
+
+def target_spans(tokens, tags):
+    return (span for span in bio_spans(tokens, tags) if span[2] in TARGET_TYPES)
 
 
 def map_span(blocks, start, end):
