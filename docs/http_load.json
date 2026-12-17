@@ -1,0 +1,97 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "host_ram_kib": 32120568,
+  "python": "3.12.15",
+  "gunicorn": "27.0.1",
+  "model_sha256": "c9f6073b505e312145c4b54abca565973a01587b17a2f2fe8611e095b2923123",
+  "utf8_request_bytes": [
+    73,
+    126,
+    1232
+  ],
+  "text_lengths": [
+    36,
+    80,
+    709
+  ],
+  "scenarios": [
+    {
+      "workers": 1,
+      "runs": [
+        {
+          "clients": 1,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 727.0,
+          "median_ms": 1.12,
+          "p95_ms": 1.98
+        },
+        {
+          "clients": 4,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 802.9,
+          "median_ms": 4.73,
+          "p95_ms": 5.61
+        },
+        {
+          "clients": 12,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 748.0,
+          "median_ms": 15.07,
+          "p95_ms": 21.45
+        }
+      ],
+      "server_pss_mib": 129.6
+    },
+    {
+      "workers": 2,
+      "runs": [
+        {
+          "clients": 1,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 730.2,
+          "median_ms": 1.09,
+          "p95_ms": 2.03
+        },
+        {
+          "clients": 4,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 1590.5,
+          "median_ms": 2.67,
+          "p95_ms": 3.09
+        },
+        {
+          "clients": 12,
+          "requests": 360,
+          "statuses": {
+            "200": 360
+          },
+          "errors": 0,
+          "successful_per_second": 1524.5,
+          "median_ms": 7.73,
+          "p95_ms": 8.81
+        }
+      ],
+      "server_pss_mib": 139.2
+    }
+  ]
+}
