@@ -18,6 +18,7 @@ from statistics import median
 
 import gunicorn
 import joblib
+from host_info import host_info
 
 from piimask.service import MAX_BODY_BYTES
 
@@ -116,6 +117,8 @@ def sample(port, clients, cases):
 
 
 def memory_mib(master):
+    if platform.system() != "Linux":
+        return None
     children = Path(f"/proc/{master}/task/{master}/children").read_text().split()
     kib = 0
     for pid in [master, *children]:
@@ -153,12 +156,7 @@ def run():
                 if request(port, method, route, body, content_type)[0] != expected_status:
                     raise ValueError(f"Expected HTTP {expected_status}")
     return {
-        "cpu": next(
-            line.split(":", 1)[1].strip()
-            for line in Path("/proc/cpuinfo").read_text().splitlines()
-            if line.startswith("model name")
-        ),
-        "host_ram_kib": int(Path("/proc/meminfo").read_text().split()[1]),
+        **host_info(),
         "python": platform.python_version(),
         "gunicorn": gunicorn.__version__,
         "model_sha256": hashlib.sha256(MODEL.read_bytes()).hexdigest(),

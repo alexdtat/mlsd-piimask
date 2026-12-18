@@ -21,7 +21,7 @@ PIIMask скрывает имена, телефоны и email в русскоя
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install -e ".[dev]"
 pre-commit install
 ```
 
@@ -43,6 +43,8 @@ python scripts/train_person.py data/raw/train.csv --model models/person.joblib >
 diff docs/model_validation.json validation.json
 ```
 
+Установку и запуск выполняйте из корня проекта одним интерпретатором. Команда `python -c "import sys, piimask; print(sys.executable, piimask.__file__)"` должна показать Python из окружения и пакет из `src/piimask`. При ошибке импорта проверьте окружение и повторите установку с `python -m pip`. Задавать `PYTHONPATH` вручную не требуется.
+
 С закреплёнными train и test разбор ошибок воспроизводится командой `python scripts/analyze_person_errors.py`. Результат для сравнения лежит в [person_errors.json](docs/person_errors.json).
 
 Пример использования обученной модели
@@ -55,7 +57,17 @@ print(model.mask("Анна Иванова, заказ A-42 не приехал."
 # ('[PERSON], заказ A-42 не приехал.', [(0, 12, 'PERSON')])
 ```
 
+### Дополнительные проверки
+
+Тестам нужны зависимости `.[model]`. Если весов нет, проверки обученной модели пропускаются.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 ### Пробная сессия
+
+Для сведений о CPU и памяти скрипт оценки использует `/proc` на Linux и `sysctl` на macOS. Если эти сведения недоступны, в отчёте останется архитектура процессора, а объём памяти будет `null`.
 
 После обучения запустите из корня проекта две команды. Для них нужны обе [закреплённые выгрузки Red Mad Robot](docs/eda.md).
 
