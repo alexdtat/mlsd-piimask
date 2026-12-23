@@ -103,7 +103,7 @@ def sample(port, clients, cases):
     with ThreadPoolExecutor(max_workers=clients) as pool:
         results = list(pool.map(send, range(REQUESTS)))
     elapsed = time.perf_counter() - start
-    durations = sorted(ms for ms, _ in results)
+    durations = sorted(ms for ms, status in results if status == "200")
     statuses = Counter(result for _, result in results)
     return {
         "clients": clients,
@@ -111,8 +111,8 @@ def sample(port, clients, cases):
         "statuses": statuses,
         "errors": REQUESTS - statuses["200"],
         "successful_per_second": round(statuses["200"] / elapsed, 1),
-        "median_ms": round(median(durations), 2),
-        "p95_ms": round(durations[math.ceil(0.95 * len(durations)) - 1], 2),
+        "median_ms": round(median(durations), 2) if durations else None,
+        "p95_ms": round(durations[math.ceil(0.95 * len(durations)) - 1], 2) if durations else None,
     }
 
 

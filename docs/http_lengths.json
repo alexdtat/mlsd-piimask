@@ -1,0 +1,45 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "host_ram_kib": 129326728,
+  "workers": 2,
+  "seconds": 30,
+  "model_sha256": "c9f6073b505e312145c4b54abca565973a01587b17a2f2fe8611e095b2923123",
+  "runs": [
+    {
+      "body_bytes": 4096,
+      "clients": 12,
+      "elapsed_s": 30.068,
+      "successes": 4829,
+      "errors": {},
+      "successful_rps": 160.6,
+      "p95_ms": 85.63
+    },
+    {
+      "body_bytes": 8192,
+      "clients": 12,
+      "elapsed_s": 30.133,
+      "successes": 2501,
+      "errors": {},
+      "successful_rps": 83.0,
+      "p95_ms": 160.55
+    },
+    {
+      "body_bytes": 16384,
+      "clients": 12,
+      "elapsed_s": 30.289,
+      "successes": 1276,
+      "errors": {},
+      "successful_rps": 42.13,
+      "p95_ms": 304.01
+    },
+    {
+      "body_bytes": 32768,
+      "clients": 12,
+      "elapsed_s": 30.516,
+      "successes": 653,
+      "errors": {},
+      "successful_rps": 21.4,
+      "p95_ms": 584.23
+    }
+  ]
+}
