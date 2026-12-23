@@ -13,7 +13,7 @@ def summarize(model, rows):
     counts = Counter()
     for row in rows:
         names = [s for s in row.targets if s[2] == "PERSON"]
-        _, predictions = model.mask(row.text)
+        _, predictions = model.mask_v1(row.text)
         masked = characters(predictions)
         all_pii = characters(row.targets + row.other_pii)
         for start, end, kind in names:

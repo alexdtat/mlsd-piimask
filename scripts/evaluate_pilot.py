@@ -13,6 +13,7 @@ from time import perf_counter_ns
 import joblib
 from audit_pii import normalize, parse_template
 from grouped_data import aligned_example, grouped_split
+from host_info import host_info
 from threadpoolctl import threadpool_limits
 from train_person import Metrics
 
@@ -57,24 +58,19 @@ def evaluate():
     sizes, latencies = Counter(), defaultdict(list)
     duplicate_rows = 0
     with threadpool_limits(limits=1):
-        model.mask("Анна Иванова, заказ A-42 не приехал.")
+        model.mask_v1("Анна Иванова, заказ A-42 не приехал.")
         for _, row, template in records(TEST):
             length = "short" if len(row.text) <= 256 else "long"
             familiarity = "seen_template" if template in seen_templates else "new_template"
             duplicate_rows += normalize(row.text) in seen_texts
             start = perf_counter_ns()
-            _, prediction = model.mask(row.text)
+            _, prediction = model.mask_v1(row.text)
             latencies[length].append((perf_counter_ns() - start) / 1e6)
             baseline = detect(row.text)
             for group in ("all", familiarity, length):
                 sizes[group] += 1
                 results[group]["model"].add(row, prediction)
                 results[group]["B0"].add(row, baseline)
-    cpu = next(
-        line.split(":", 1)[1].strip()
-        for line in Path("/proc/cpuinfo").read_text().splitlines()
-        if line.startswith("model name")
-    )
     with TEST.open(encoding="utf-8-sig", newline="") as stream:
         total = sum(1 for _ in csv.DictReader(stream))
     return {
@@ -89,8 +85,7 @@ def evaluate():
             for g, methods in results.items()
         },
         "timing": {
-            "cpu": cpu,
-            "host_ram_kib": int(Path("/proc/meminfo").read_text().split()[1]),
+            **host_info(),
             "python": platform.python_version(),
             "native_threads": 1,
             "joblib_load_ms_after_imports": round(load_ms, 3),

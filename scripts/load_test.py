@@ -18,6 +18,7 @@ from statistics import median
 
 import gunicorn
 import joblib
+from host_info import host_info
 
 from piimask.service import MAX_BODY_BYTES
 
@@ -41,7 +42,7 @@ def request(port, method, route, body=None, content_type="application/json"):
 
 
 @contextmanager
-def server(workers):
+def server(workers, model_path=MODEL):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()
@@ -63,7 +64,7 @@ def server(workers):
         ]
         env = dict(
             os.environ,
-            PIIMASK_MODEL=str(MODEL),
+            PIIMASK_MODEL=str(model_path),
             OPENBLAS_NUM_THREADS="1",
             MKL_NUM_THREADS="1",
             OMP_NUM_THREADS="1",
@@ -102,7 +103,7 @@ def sample(port, clients, cases):
     with ThreadPoolExecutor(max_workers=clients) as pool:
         results = list(pool.map(send, range(REQUESTS)))
     elapsed = time.perf_counter() - start
-    durations = sorted(ms for ms, _ in results)
+    durations = sorted(ms for ms, status in results if status == "200")
     statuses = Counter(result for _, result in results)
     return {
         "clients": clients,
@@ -110,12 +111,14 @@ def sample(port, clients, cases):
         "statuses": statuses,
         "errors": REQUESTS - statuses["200"],
         "successful_per_second": round(statuses["200"] / elapsed, 1),
-        "median_ms": round(median(durations), 2),
-        "p95_ms": round(durations[math.ceil(0.95 * len(durations)) - 1], 2),
+        "median_ms": round(median(durations), 2) if durations else None,
+        "p95_ms": round(durations[math.ceil(0.95 * len(durations)) - 1], 2) if durations else None,
     }
 
 
 def memory_mib(master):
+    if platform.system() != "Linux":
+        return None
     children = Path(f"/proc/{master}/task/{master}/children").read_text().split()
     kib = 0
     for pid in [master, *children]:
@@ -153,12 +156,7 @@ def run():
                 if request(port, method, route, body, content_type)[0] != expected_status:
                     raise ValueError(f"Expected HTTP {expected_status}")
     return {
-        "cpu": next(
-            line.split(":", 1)[1].strip()
-            for line in Path("/proc/cpuinfo").read_text().splitlines()
-            if line.startswith("model name")
-        ),
-        "host_ram_kib": int(Path("/proc/meminfo").read_text().split()[1]),
+        **host_info(),
         "python": platform.python_version(),
         "gunicorn": gunicorn.__version__,
         "model_sha256": hashlib.sha256(MODEL.read_bytes()).hexdigest(),

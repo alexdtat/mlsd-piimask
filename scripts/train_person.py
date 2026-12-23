@@ -15,7 +15,7 @@ from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 from threadpoolctl import threadpool_limits
 
-from piimask.person import TOKEN, PersonModel, decode, features, merge_contacts, training_labels
+from piimask.person import TOKEN, PersonModel, decode, features, merge_contacts_v1, training_labels
 from piimask.rules import contact_spans, detect
 
 # Allow spaces or tabs next to @ and the dots in the domain.
@@ -115,7 +115,7 @@ def experiment(path):
         email_variant.add(row, contact_spans(row.text, SPACED_EMAIL))
         scores = model.token_scores(row.text)
         for threshold, metrics in candidates.items():
-            metrics.add(row, merge_contacts(contacts, decode(scores, threshold)))
+            metrics.add(row, merge_contacts_v1(contacts, decode(scores, threshold)))
     reports = {t: metrics.report() for t, metrics in candidates.items()}
     model.threshold = max(reports, key=lambda t: (reports[t]["by_type"]["PERSON"]["f1"], t))
     return model, {
