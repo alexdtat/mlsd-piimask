@@ -71,7 +71,12 @@ class PersonModel:
         ]
 
     def mask(self, text: str) -> tuple[str, list[Span]]:
-        spans = merge_contacts(detect(text), decode(self.token_scores(text), self.threshold))
+        names = decode(self.token_scores(text), self.threshold)
+        return apply_masks(text, merge_contacts(detect(text), names, text=text))
+
+    def mask_v1(self, text: str) -> tuple[str, list[Span]]:
+        """Reproduce HW3 only. Overlap can leave an entire name unmasked."""
+        spans = merge_contacts_v1(detect(text), decode(self.token_scores(text), self.threshold))
         return apply_masks(text, spans)
 
 
@@ -90,8 +95,8 @@ def decode(scores, threshold):
     return spans
 
 
-def merge_contacts(contacts, names):
-    """Keep rule boundaries when a predicted name overlaps a contact."""
+def merge_contacts_v1(contacts, names):
+    """Frozen HW3 policy: discard the entire overlapping name."""
     return sorted(
         contacts
         + [
@@ -100,3 +105,32 @@ def merge_contacts(contacts, names):
             if all(end <= left or right <= start for left, right, _ in contacts)
         ]
     )
+
+
+def merge_contacts(
+    contacts: list[Span], names: list[Span], *, text: str | None = None
+) -> list[Span]:
+    """Subtract ordered contact intervals from ordered, non-overlapping PERSON spans."""
+    result = []
+    i = 0
+
+    def keep(left, right):
+        while text is not None and left < right and text[left].isspace():
+            left += 1
+        while text is not None and right > left and text[right - 1].isspace():
+            right -= 1
+        if left < right:
+            result.append((left, right, "PERSON"))
+
+    for start, end, _ in names:
+        while i < len(contacts) and contacts[i][1] <= start:
+            i += 1
+        while i < len(contacts) and contacts[i][0] < end:
+            left, right, _ = contacts[i]
+            keep(start, left)
+            start = max(start, right)
+            if right >= end:
+                break
+            i += 1
+        keep(start, end)
+    return sorted(contacts + result)

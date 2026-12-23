@@ -11,7 +11,7 @@ from grouped_data import SPLIT_VERSION, grouped_split
 from threadpoolctl import threadpool_limits
 from train_person import Metrics, characters
 
-from piimask.person import decode, merge_contacts
+from piimask.person import decode, merge_contacts_v1
 from piimask.rules import detect
 
 TRAIN = Path("data/raw/train.csv")
@@ -65,9 +65,9 @@ def analyze(model, rows, ids):
         contacts = detect(row.text)
         scores = model.token_scores(row.text)
         for t in GRID:
-            predictions = merge_contacts(contacts, decode(scores, t))
+            predictions = merge_contacts_v1(contacts, decode(scores, t))
             metrics[t].add(row, predictions)
-        masked = characters(merge_contacts(contacts, decode(scores, model.threshold)))
+        masked = characters(merge_contacts_v1(contacts, decode(scores, model.threshold)))
         for start, end, name in names(row):
             words = WORD.findall(name)
             if not words:
@@ -79,7 +79,7 @@ def analyze(model, rows, ids):
             for kind, replacement in variants(name):
                 text = row.text[:start] + replacement + row.text[end:]
                 after = visibility(
-                    text, start, start + len(replacement), characters(model.mask(text)[1])
+                    text, start, start + len(replacement), characters(model.mask_v1(text)[1])
                 )
                 pairs[kind][f"{before}_to_{after}"] += 1
     return {

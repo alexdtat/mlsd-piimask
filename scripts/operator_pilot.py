@@ -17,7 +17,7 @@ OUTPUT = Path("data/interim/operator-pilot")
 SEED = 27112026
 
 
-def protocol():
+def protocol(hw3=False):
     validation = json.loads(Path("docs/model_validation.json").read_text())
     if digest(TRAIN) != validation["train_sha256"] or digest(TEST) != TEST_SHA:
         raise ValueError("Unexpected data revision")
@@ -64,23 +64,24 @@ def protocol():
             else zip(assisted, manual, strict=True)
         )
         tasks[role] = [item for pair in blocks for item in pair]
-    descriptor = {"tasks": tasks, "model": digest(MODEL), "version": 1, "seed": SEED}
+    descriptor = {"tasks": tasks, "model": digest(MODEL), "version": 1 if hw3 else 2, "seed": SEED}
     study = hashlib.sha256(json.dumps(descriptor, sort_keys=True).encode()).hexdigest()[:16]
     selected = {task["id"] for task in tasks["A"]}
     return study, tasks, {i: row for i, row, _ in candidates if i in selected}
 
 
-def prepare():
-    study, tasks, rows = protocol()
+def prepare(hw3=False):
+    study, tasks, rows = protocol(hw3)
     target = OUTPUT / study
     target.mkdir(parents=True, exist_ok=True)
     model = joblib.load(MODEL)
+    mask = model.mask_v1 if hw3 else model.mask
     template = Path(__file__).with_name("operator_form.html").read_text()
     for role, assignments in tasks.items():
         items = []
         for task in assignments:
             text = rows[task["id"]].text
-            spans = model.mask(text)[1] if task["mode"] == "assisted" else []
+            spans = mask(text)[1] if task["mode"] == "assisted" else []
             items.append({**task, "text": text, "spans": spans})
         payload = json.dumps({"study": study, "role": role, "items": items}).replace("<", r"\u003c")
         html = template.replace("/*PILOT_DATA*/", payload)
@@ -93,8 +94,8 @@ def prepare():
         print(path)
 
 
-def score(paths):
-    study, tasks, rows = protocol()
+def score(paths, hw3=False):
+    study, tasks, rows = protocol(hw3)
     observed = {}
     metrics = {mode: Metrics() for mode in ("manual", "assisted")}
     times = {}
@@ -146,11 +147,12 @@ def score(paths):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--hw3", action="store_true", help="Reproduce original HW3 forms only")
     sub = parser.add_subparsers(dest="action", required=True)
     sub.add_parser("prepare")
     sub.add_parser("score").add_argument("results", type=Path, nargs=2)
     args = parser.parse_args()
     if args.action == "prepare":
-        prepare()
+        prepare(args.hw3)
     else:
-        print(json.dumps(score(args.results), indent=2))
+        print(json.dumps(score(args.results, args.hw3), indent=2))

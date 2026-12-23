@@ -17,7 +17,7 @@ def check():
                 if kind != "initial":
                     continue
                 text = row.text[:start] + replacement + row.text[end:]
-                hidden = characters(model.mask(text)[1])
+                hidden = characters(model.mask_v1(text)[1])
                 remaining = {start + j for j, c in enumerate(replacement) if j and c.isalpha()}
                 initial = "masked" if start in hidden else "open"
                 rest = (

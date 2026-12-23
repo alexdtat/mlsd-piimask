@@ -1,0 +1,149 @@
+{
+  "model_sha256": "c9f6073b505e312145c4b54abca565973a01587b17a2f2fe8611e095b2923123",
+  "test": {
+    "changed_rows": 0,
+    "original": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 110,
+          "f1": 0.6646525679758308,
+          "gold": 221,
+          "precision": 1.0,
+          "predicted": 110,
+          "recall": 0.497737556561086
+        },
+        "PERSON": {
+          "exact": 318,
+          "f1": 0.43472317156527684,
+          "gold": 691,
+          "precision": 0.4119170984455959,
+          "predicted": 772,
+          "recall": 0.4602026049204052
+        },
+        "PHONE": {
+          "exact": 89,
+          "f1": 0.6819923371647509,
+          "gold": 171,
+          "precision": 0.9888888888888889,
+          "predicted": 90,
+          "recall": 0.52046783625731
+        }
+      },
+      "rows": {
+        "outside_any_pii": 84,
+        "uncovered_person": 253,
+        "uncovered_target": 327
+      }
+    },
+    "rows": 2839,
+    "rows_with_newly_hidden_target_chars": 0,
+    "updated": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 110,
+          "f1": 0.6646525679758308,
+          "gold": 221,
+          "precision": 1.0,
+          "predicted": 110,
+          "recall": 0.497737556561086
+        },
+        "PERSON": {
+          "exact": 318,
+          "f1": 0.43472317156527684,
+          "gold": 691,
+          "precision": 0.4119170984455959,
+          "predicted": 772,
+          "recall": 0.4602026049204052
+        },
+        "PHONE": {
+          "exact": 89,
+          "f1": 0.6819923371647509,
+          "gold": 171,
+          "precision": 0.9888888888888889,
+          "predicted": 90,
+          "recall": 0.52046783625731
+        }
+      },
+      "rows": {
+        "outside_any_pii": 84,
+        "uncovered_person": 253,
+        "uncovered_target": 327
+      }
+    }
+  },
+  "test_sha256": "6bf544a380a3ee5bec94b946124bea3afaecce49e734679ad0f0c0e7c12977bb",
+  "threshold": 0.3,
+  "train_sha256": "612586403223c0a1d8f23281b8f299e20c53287ceafeca4cb33e15937853f6c6",
+  "validation": {
+    "changed_rows": 0,
+    "original": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 0,
+          "f1": 0.0,
+          "gold": 329,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "exact": 584,
+          "f1": 0.7236679058240396,
+          "gold": 773,
+          "precision": 0.6944114149821641,
+          "predicted": 841,
+          "recall": 0.7554980595084088
+        },
+        "PHONE": {
+          "exact": 263,
+          "f1": 0.7079407806191117,
+          "gold": 473,
+          "precision": 0.9740740740740741,
+          "predicted": 270,
+          "recall": 0.5560253699788583
+        }
+      },
+      "rows": {
+        "outside_any_pii": 48,
+        "uncovered_person": 151,
+        "uncovered_target": 588
+      }
+    },
+    "rows": 3226,
+    "rows_with_newly_hidden_target_chars": 0,
+    "updated": {
+      "by_type": {
+        "EMAIL": {
+          "exact": 0,
+          "f1": 0.0,
+          "gold": 329,
+          "precision": null,
+          "predicted": 0,
+          "recall": 0.0
+        },
+        "PERSON": {
+          "exact": 584,
+          "f1": 0.7236679058240396,
+          "gold": 773,
+          "precision": 0.6944114149821641,
+          "predicted": 841,
+          "recall": 0.7554980595084088
+        },
+        "PHONE": {
+          "exact": 263,
+          "f1": 0.7079407806191117,
+          "gold": 473,
+          "precision": 0.9740740740740741,
+          "predicted": 270,
+          "recall": 0.5560253699788583
+        }
+      },
+      "rows": {
+        "outside_any_pii": 48,
+        "uncovered_person": 151,
+        "uncovered_target": 588
+      }
+    }
+  },
+  "validation_row_ids_sha256": "b73d87556b4aca7ce2811e95b08c55d49aab5bb132785de6bb87d5653b47f520"
+}

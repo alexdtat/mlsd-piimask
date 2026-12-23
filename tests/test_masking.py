@@ -1,9 +1,10 @@
 import unittest
 from pathlib import Path
+from unittest.mock import Mock
 
 import joblib
 
-from piimask.person import decode, merge_contacts
+from piimask.person import PersonModel, decode, merge_contacts
 from piimask.rules import apply_masks, mask
 
 
@@ -37,6 +38,23 @@ class MaskingTests(unittest.TestCase):
         contacts = [(4, 17, "EMAIL")]
         names = [(0, 4, "PERSON"), (4, 6, "PERSON")]
         self.assertEqual(merge_contacts(contacts, names), [names[0], contacts[0]])
+
+    def test_default_preserves_name_when_email_overlaps(self):
+        model = PersonModel(Mock(), Mock(), 0.3)
+        model.token_scores = Mock(
+            return_value=[(0, 4, 0.9, False), (5, 12, 0.9, True), (13, 18, 0.9, True)]
+        )
+        text = "Анна Иванова Maria@example.org"
+        self.assertEqual(
+            model.mask(text), ("[PERSON] [EMAIL]", [(0, 12, "PERSON"), (13, 30, "EMAIL")])
+        )
+        self.assertEqual(model.mask_v1(text)[0], "Анна Иванова [EMAIL]")
+
+    def test_contact_inside_name_without_source_text(self):
+        self.assertEqual(
+            merge_contacts([(2, 5, "PHONE")], [(0, 8, "PERSON")]),
+            [(0, 2, "PERSON"), (2, 5, "PHONE"), (5, 8, "PERSON")],
+        )
 
     def test_initials_and_hyphen_keep_original_offsets(self):
         text = "А. Иванов, Анна-Мария!"

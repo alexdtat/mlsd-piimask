@@ -58,13 +58,13 @@ def evaluate():
     sizes, latencies = Counter(), defaultdict(list)
     duplicate_rows = 0
     with threadpool_limits(limits=1):
-        model.mask("Анна Иванова, заказ A-42 не приехал.")
+        model.mask_v1("Анна Иванова, заказ A-42 не приехал.")
         for _, row, template in records(TEST):
             length = "short" if len(row.text) <= 256 else "long"
             familiarity = "seen_template" if template in seen_templates else "new_template"
             duplicate_rows += normalize(row.text) in seen_texts
             start = perf_counter_ns()
-            _, prediction = model.mask(row.text)
+            _, prediction = model.mask_v1(row.text)
             latencies[length].append((perf_counter_ns() - start) / 1e6)
             baseline = detect(row.text)
             for group in ("all", familiarity, length):
