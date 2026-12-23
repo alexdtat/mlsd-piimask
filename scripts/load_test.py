@@ -42,7 +42,7 @@ def request(port, method, route, body=None, content_type="application/json"):
 
 
 @contextmanager
-def server(workers):
+def server(workers, model_path=MODEL):
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()
@@ -64,7 +64,7 @@ def server(workers):
         ]
         env = dict(
             os.environ,
-            PIIMASK_MODEL=str(MODEL),
+            PIIMASK_MODEL=str(model_path),
             OPENBLAS_NUM_THREADS="1",
             MKL_NUM_THREADS="1",
             OMP_NUM_THREADS="1",

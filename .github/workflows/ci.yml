@@ -49,3 +49,6 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -s tests -v
+
+      - name: Check HTTP API with Gunicorn
+        run: python scripts/check_http.py
